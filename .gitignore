@@ -1,0 +1,5 @@
+# Ignore backend environment file
+Code/backend/.env
+
+# Ignore personal idea references
+Code/frontend/idea-reference
