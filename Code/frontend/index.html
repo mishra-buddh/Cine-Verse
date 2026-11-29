@@ -12,23 +12,47 @@
         <aside> 
         <nav>
             <div id="navbar" class="navbar">
-                <img src="../assets/logo_no_bg.png">
+                <div>
+                    <!-- <img src="../assets/logo_no_undername.png" > -->
+                    <a href="index.html" name="temp"><img src="assets/navbar/logo_no_undername.png"></a>
+                </div>
                 <ul class="nav-links">
-                    <li><a class="nav-clickables" href="./pages/discover.html">Discover</a></li>
+                    <li><a class="nav-clickables" href="./pages/discover.html"><span>Discover</span></a></li>
                     <li><a class="nav-clickables" href="./pages/movies.html">Movies</a></li>
                     <li><a class="nav-clickables" href="./pages/tv.html">TV</a></li>
                     <li><a class="nav-clickables" href="./pages/watchparties.html">Watch Parties</a></li>
                 </ul>
-                <button type="button" id="search" class="search"></button>
-                <button type="button" id="account-btn" class="account-btn">
-                    <span id="userDP"></span>
-                    <span id="userName" class="user-name"></span>
-                </button>
+                <div class="nav-actions">
+                    <button type="button" id="search" class="search"></button>
+                    <button type="button" id="account-btn" class="account-btn">
+                        <!-- <span id="userDP"></span> -->
+                        <!-- <p id="userName" class="user-name">Guest</p> -->
+                    </button>
+                </div>
             </div>
         </nav>
         </aside>
+
+        <section class="banner">
+            <!-- <img src="assets/BatmanBegins.png"> -->
+             <img id="banners" src="" alt="Banner Image" class="banner">
+        </section>
     </header>
 
-    <script href="../backend/script/script.js"></script>
+    <script type="module" src="./js/script.js"></script>
+    <!-- <script>
+        const img = document.querySelector("img");
+
+        console.log("Source:", img.currentSrc);
+        console.log("Error:", img.decode().then(() => {
+            console.log("Image decoded successfully");
+        }).catch(err => {
+            console.error("Image decoding failed:", err);
+        }));
+
+        console.log("Image URL:", img.src);
+        console.log("Loaded:", img.complete);
+        console.log("Image dimensions:", img.naturalWidth, img.naturalHeight);
+    </script> -->
 </body>
 </html>

@@ -1,5 +1,8 @@
 # Ignore backend environment file
 Code/backend/.env
 
+# Dependencies
+node_modules/
+
 # Ignore personal idea references
 Code/frontend/idea-reference
