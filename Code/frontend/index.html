@@ -1,95 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineVerse-An era of modern movie watching</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVerse — Movie Discovery Web App</title>
 
-    <link rel="stylesheet" href="./css/style.css">
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-    <header>
-        <aside> 
-        <nav>
-            <div id="navbar" class="navbar">
-                <div>
-                    <!-- <img src="../assets/logo_no_undername.png" > -->
-                    <a href="index.html" name="temp"><img src="assets/navbar/logo_no_undername.png"></a>
-                </div>
-                <ul class="nav-links">
-                    <li><a class="nav-clickables" href="./pages/discover.html"><span>Discover</span></a></li>
-                    <li><a class="nav-clickables" href="./pages/movies.html">Movies</a></li>
-                    <li><a class="nav-clickables" href="./pages/tv.html">TV</a></li>
-                    <li><a class="nav-clickables" href="./pages/watchparties.html">Watch Parties</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button type="button" id="search" class="nav-search"></button>
-                    <button type="button" id="account-btn" class="account-btn">
-                        <!-- <span id="userDP"></span> -->
-                        <!-- <p id="userName" class="user-name">Guest</p> -->
-                    </button>
-                </div>
-            </div>
-        </nav>
-        </aside>
 
-        <!-- <div class="banner">
-             <img id="banners" src="" alt="Banner Image" class="banner">
-             <div class="banner-content">
-                <span class="movie-detail" id="movie-name"></span>
-                <div style="display: flex; gap: 20px;" id="rev-genre-year"></div>
-                <span class="movie-detail" id="movie-description" style="font-size: 65%;"></span>
-             </div> -->
-        <!-- </div> -->
+  <!-- =========================================================================
+       TOP PILL NAVIGATION BAR
+  ========================================================================= -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <button type="button" class="brand" id="brand-btn" aria-label="CineVerse Home">
+        <img
+          src="./assets/navbar/logo_no_undername.png"
+          alt="CineVerse Logo"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="logo-circle" style="display: none;">C</div>
+        <div class="brand-name">Cine<span>Verse</span></div>
+      </button>
 
-        <div class="banner-content">
-            <div class="banner" id="banner">
-                <div class="banner-poster" id="banner-poster"></div>
-                <div class="banner-details">
+      <ul class="nav-links">
+        <li><button type="button" class="nav-btn active" id="nav-discover">Discover</button></li>
+        <li><button type="button" class="nav-btn" id="nav-movies">Movies</button></li>
+        <li><button type="button" class="nav-btn" id="nav-top">Top Rated</button></li>
+        <li><button type="button" class="nav-btn" id="nav-watchlist">Watchlist <span id="watchlist-badge" class="nav-badge">0</span></button></li>
+        <li><button type="button" class="nav-btn" id="nav-party">Watch Parties</button></li>
+      </ul>
 
-                </div>
-            </div>
-        </div>
-    </header>
-    <main>
-        <div class="search-bar" id="search-bar">
-            <div class="search">
-                <input type="text" id="search-box">
-                <button type="submit" id="search-btn" onclick="findMovie()"><label>Search</label></button>
-            </div>
-            <div class="search-filter">
-            <!-- button class="filter" onclick="movie" -->
-            </div>
-        </div>
-    <div class="main-content-cards" id="content-cards">
-        <div class="movie-preview">
-            <button class="poster-card">
-                <!-- <div class="preview-poster" id="preview-poster" style="height: 80%; background-color: beige;">
-                </div> -->
-                <img class="preview-poster" src="./assets/lalala.jpeg" alt="">
-                <div class="preview-info" id="preview-info">
-                    <span>Iron Man</span>
-                    <p>2026</p>
-                </div>
-            </button>
-        </div>
-    </div>
-    </main>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="nav-search-btn" title="Search Movies" aria-label="Search Movies">&#128269;</button>
+        <button type="button" class="signin-btn" id="signin-btn">Sign In</button>
+      </div>
+    </nav>
+  </header>
 
-    <script type="module" src="./js/script.js"></script>
-    <!-- <script>
-        const img = document.querySelector("img");
+  <!-- =========================================================================
+       MAIN CONTENT AREA (Views 1 to 4 rendered dynamically from TMDB API)
+  ========================================================================= -->
+  <main id="app-container" class="container"></main>
 
-        console.log("Source:", img.currentSrc);
-        console.log("Error:", img.decode().then(() => { 
-            console.log("Image decoded successfully");
-        }).catch(err => {
-            console.error("Image decoding failed:", err);
-        }));
+  <!-- =========================================================================
+       BOTTOM REPORT VIEW SWITCHER BAR
+  ========================================================================= -->
+  <div id="report-bar" class="report-bar">
+    <button type="button" class="tab-btn active" data-view="1">1. Home &amp; Search</button>
+    <button type="button" class="tab-btn" data-view="2">2. Browse &amp; Search Grid</button>
+    <button type="button" class="tab-btn" data-view="3">3. Movie Detail</button>
+    <button type="button" class="tab-btn" data-view="4">4. Empty / Error / Mobile</button>
+    <button type="button" class="hide-bar-btn" id="hide-bar-btn">Hide Bar (ESC)</button>
+  </div>
 
-        console.log("Image URL:", img.src);
-        console.log("Loaded:", img.complete);
-        console.log("Image dimensions:", img.naturalWidth, img.naturalHeight);
-    </script> -->
+  <button type="button" id="restore-bar-btn" class="restore-bar-btn hidden">
+    Show Switcher (ESC)
+  </button>
+
+  <!-- Toast Notification & Modal -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-overlay" class="modal-overlay">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <script type="module" src="./js/script.js"></script>
 </body>
 </html>

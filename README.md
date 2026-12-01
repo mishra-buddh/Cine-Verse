@@ -15,21 +15,22 @@ An animated movie search platform that lets you search for movies and instantly 
 
 | Layer | Technology |
 |---|---|
-| Frontend | HTML, CSS, JavaScript (or React) |
+| Frontend | HTML, CSS, JavaScript |
 | Data Source | [TMDB API](https://www.themoviedb.org/documentation/api) |
 | Animation | CSS Transitions / Framer Motion / GSAP |
 | Styling | CSS3 / Tailwind CSS (optional) |
 
-> Note: The data source is currently TMDB and may change depending on project requirements.
 
 ## 📸 Demo
-
-[Coming soon]
+![Landing page](<./Code/assets/readme/Screenshot 2026-12-01 225831.png>)
+![Top rated movies](<./Code/assets/readme/Screenshot 2026-12-01 225929.png>)
+![Movie Description](<./Code/assets/readme/Screenshot 2026-12-01 230002.png>)
+![Empty Result and Errors](<./Code/assets/readme/Screenshot 2026-12-01 230042.png>)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) installed (if using a framework like React)
+- [Node.js](https://nodejs.org/) installed 
 - A free TMDB API key — [get one here](https://www.themoviedb.org/settings/api)
 
 ### Installation
@@ -39,7 +40,7 @@ An animated movie search platform that lets you search for movies and instantly 
 git clone https://github.com/mishra-buddh/cine-verse.git
 
 # Navigate into the project folder
-cd cine-verse
+cd cine-verse/code/backend
 
 # Install dependencies
 npm install
@@ -47,33 +48,62 @@ npm install
 
 ### Environment Setup
 
-Create a `.env` file in the root directory and add your TMDB API key:
+Create a `.env` file in the root directory and add your TMDB authentication key:
 
 ```
-VITE_TMDB_API_KEY= [your_api_key_here]
+TMDB_AUTH_KEY= [your_auth_key_here]
 ```
 
-*(Adjust the variable name/prefix based on your build tool — e.g. `REACT_APP_` for Create React App, `VITE_` for Vite.)*
 
 ### Run the App
 
 ```bash
-npm run dev
+npm start
 ```
 
-The app should now be running at `http://localhost:5173` (or whichever port your dev server uses).
+The app should now be running at `http://localhost:5000` (or whichever port your dev server uses).
 
 ## 📁 Project Structure
 
 ```
-  [Will be updated]
+  Cine-Verse/
+    ├──Assignments/
+    │
+    ├── Code/
+    │    ├── assets/                          # Shared/backup project media assets
+    │    │
+    │    ├── backend/                         # Express proxy server for TMDB API & static hosting
+    │    │   ├── script/
+    │    │   │   └── server.js                # Express server, TMDB REST endpoints & static file serving
+    │    │   ├── .env                         # Environment variables (TMDB_AUTH_KEY)
+    │    │   ├── package.json                 # Backend dependencies & start script
+    │    │   └── package-lock.json
+    │    │
+    │    └── frontend/                        # Client-side CineVerse web application
+    │        ├── assets/                      # Frontend images & navbar icons
+    │        │   ├── navbar/
+    │        │   │   └── logo_no_undername.png
+    │        ├── css/
+    │        │   └── style.css                # Dark theme styling, grid cards, modals & responsive layout
+    │        ├── js/
+    │        │   ├── api.js                   # Backend API client, TMDB image helpers & data normalizers
+    │        │   └── script.js                # UI state, multi-view rendering, search, watchlist & modals
+    │        ├── pages/                       # Reserved for additional standalone pages
+    │        └── index.html                   # Main HTML entry point
+    │
+    ├── .gitignore
+    │
+    ├── Readme.md
+    │
+    ├── Software Requirements Specification (SRS)
+    │
+    └── Synopsis.md
+
 ```
 
 ## 🔮 Future Enhancements
 
 - User authentication and personalised watchlists
-- Advanced filtering (genre, year, rating)
-- Trailer integration via YouTube API
 - Dark/light theme toggle
 
 ## 📄 License
