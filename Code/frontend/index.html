@@ -23,7 +23,7 @@
                     <li><a class="nav-clickables" href="./pages/watchparties.html">Watch Parties</a></li>
                 </ul>
                 <div class="nav-actions">
-                    <button type="button" id="search" class="search"></button>
+                    <button type="button" id="search" class="nav-search"></button>
                     <button type="button" id="account-btn" class="account-btn">
                         <!-- <span id="userDP"></span> -->
                         <!-- <p id="userName" class="user-name">Guest</p> -->
@@ -33,18 +33,55 @@
         </nav>
         </aside>
 
-        <section class="banner">
-            <!-- <img src="assets/BatmanBegins.png"> -->
+        <!-- <div class="banner">
              <img id="banners" src="" alt="Banner Image" class="banner">
-        </section>
+             <div class="banner-content">
+                <span class="movie-detail" id="movie-name"></span>
+                <div style="display: flex; gap: 20px;" id="rev-genre-year"></div>
+                <span class="movie-detail" id="movie-description" style="font-size: 65%;"></span>
+             </div> -->
+        <!-- </div> -->
+
+        <div class="banner-content">
+            <div class="banner" id="banner">
+                <div class="banner-poster" id="banner-poster"></div>
+                <div class="banner-details">
+
+                </div>
+            </div>
+        </div>
     </header>
+    <main>
+        <div class="search-bar" id="search-bar">
+            <div class="search">
+                <input type="text" id="search-box">
+                <button type="submit" id="search-btn" onclick="findMovie()"><label>Search</label></button>
+            </div>
+            <div class="search-filter">
+            <!-- button class="filter" onclick="movie" -->
+            </div>
+        </div>
+    <div class="main-content-cards" id="content-cards">
+        <div class="movie-preview">
+            <button class="poster-card">
+                <!-- <div class="preview-poster" id="preview-poster" style="height: 80%; background-color: beige;">
+                </div> -->
+                <img class="preview-poster" src="./assets/lalala.jpeg" alt="">
+                <div class="preview-info" id="preview-info">
+                    <span>Iron Man</span>
+                    <p>2026</p>
+                </div>
+            </button>
+        </div>
+    </div>
+    </main>
 
     <script type="module" src="./js/script.js"></script>
     <!-- <script>
         const img = document.querySelector("img");
 
         console.log("Source:", img.currentSrc);
-        console.log("Error:", img.decode().then(() => {
+        console.log("Error:", img.decode().then(() => { 
             console.log("Image decoded successfully");
         }).catch(err => {
             console.error("Image decoding failed:", err);
